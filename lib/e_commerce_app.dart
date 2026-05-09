@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:state_management_app/features/auth/data/cubit/auth_cubit.dart';
+import 'package:state_management_app/features/auth/presentation/views/login_view.dart';
+
+import 'features/auth/presentation/views/register_view.dart' show RegisterView;
+
+class ECommerceApp extends StatelessWidget {
+  const ECommerceApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: BlocProvider(
+        create: (context) => AuthCubit(),
+        child: LoginView(),
+      ),
+    );
+  }
+}
