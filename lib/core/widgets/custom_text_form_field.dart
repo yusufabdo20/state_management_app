@@ -7,11 +7,13 @@ class CustomTextFormField extends StatelessWidget {
     required this.controller,
     this.keybaordType = TextInputType.name,
     this.isPassword = false,
+    this.validation,
   });
   final String labelText;
   final TextEditingController controller;
   final TextInputType? keybaordType;
   final bool isPassword;
+  final String? Function(String?)? validation;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -28,6 +30,7 @@ class CustomTextFormField extends StatelessWidget {
           ),
         ),
         keyboardType: keybaordType,
+        validator: validation,
       ),
     );
   }

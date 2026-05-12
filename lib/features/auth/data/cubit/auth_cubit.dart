@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
+import 'package:state_management_app/core/cache/cache_heloper.dart';
 import 'package:state_management_app/core/services/auth_services.dart';
 import 'package:state_management_app/features/auth/data/models/register_user_model/register_user_model.dart';
 
@@ -30,18 +31,15 @@ class AuthCubit extends Cubit<AuthState> {
       emit(RegisterErrorState());
     }
   }
-  login({
-    required String email,
-    required String password,
-  }) async {
+
+  login({required String email, required String password}) async {
     try {
       emit(LoginLoadingState());
-      RegisterUserResponseModel? loginUser = await authServices
-          .login(
-            email: email,
-            password: password,
-          );
-      emit(LoginSuccessState());
+      RegisterUserResponseModel? loginUser = await authServices.login(
+        email: email,
+        password: password,
+      ); 
+      emit(LoginSuccessState(responseModel: loginUser!));
     } catch (e) {
       emit(LoginErrorState());
     }
