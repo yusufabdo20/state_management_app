@@ -76,7 +76,8 @@ class LoginForm extends StatelessWidget {
               );
               AppConstants.token  = state.responseModel.token ?? "";
               CacheHelper.saveData(key: "token", value:  AppConstants.token );
-              
+              emailController.clear();
+              passwordController.clear();
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => HomeView()),

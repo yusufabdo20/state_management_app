@@ -1,8 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:state_management_app/features/auth/presentation/views/login_view.dart';
 import 'package:state_management_app/features/home/data/cubit/home_cubit.dart';
 import 'package:state_management_app/features/home/data/models/get_categories_response_model/datum.dart';
+
+import '../../../../core/cache/cache_heloper.dart' show CacheHelper;
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -21,6 +24,14 @@ class HomeView extends StatelessWidget {
                 return Column(
                   children: [
                     Text("Categories"),
+                    SizedBox(height: 16),
+                    ElevatedButton(onPressed: ()async{
+                    await  CacheHelper.removeAllData();
+                    await  Navigator.push(context, MaterialPageRoute(builder: (_) => LoginView())); 
+                    }, child: Text("LOGOUT")) , 
+
+                    SizedBox(height: 16),
+
                     Expanded(
                       child: GridView.builder(
                         itemCount: categories.length,

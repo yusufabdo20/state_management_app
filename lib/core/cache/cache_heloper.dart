@@ -24,4 +24,11 @@ class CacheHelper {
   static getData(String key) {
     return  prefs.get(key);
   }
+
+  static removeData (String key) async {
+    return await prefs.remove(key);
+  }
+  static removeAllData()async{
+    return await prefs.clear();
+  }
 }

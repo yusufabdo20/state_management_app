@@ -15,7 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
   bool isLoged = false;
 
   checkLogin() async {
-    Future.delayed(Duration(seconds: 3), () {
+    Future.delayed(Duration(seconds: 5), () {
       AppConstants.token = CacheHelper.getData("token");
       isLoged = AppConstants.token?.isNotEmpty ?? false;
       print(AppConstants.token);
