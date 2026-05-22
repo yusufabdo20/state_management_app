@@ -15,20 +15,17 @@ class RegisterView extends StatelessWidget {
   TextEditingController rePasswordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AuthCubit(),
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Register View')),
-        body: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Center(
-            child: RegisterForm(
-              nameController: nameController,
-              emailController: emailController,
-              phoneController: phoneController,
-              passwordController: passwordController,
-              rePasswordController: rePasswordController,
-            ),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Register View')),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Center(
+          child: RegisterForm(
+            nameController: nameController,
+            emailController: emailController,
+            phoneController: phoneController,
+            passwordController: passwordController,
+            rePasswordController: rePasswordController,
           ),
         ),
       ),
@@ -164,13 +161,13 @@ class RegisterForm extends StatelessWidget {
                     print(phoneController.text);
                     print(passwordController.text);
                     print("OK");
-                    context.read<AuthCubit>().registerUser(
-                      name: nameController.text,
-                      email: emailController.text,
-                      phone: phoneController.text,
-                      password: passwordController.text,
-                      rePassword: rePasswordController.text,
-                    );
+                    // context.read<AuthCubit>().registerUser(
+                    //   name: nameController.text,
+                    //   email: emailController.text,
+                    //   phone: phoneController.text,
+                    //   password: passwordController.text,
+                    //   rePassword: rePasswordController.text,
+                    // );
                   }
                   // context.read<AuthCubit>().registerUser(
                   //   name: nameController.text,

@@ -37,11 +37,11 @@ class AuthServices {
     }
   }
 
-  Future<RegisterUserResponseModel?> login({
+  Future<RegisterUserResponseModel> login({
     required String email,
     required String password,
   }) async {
-    try {
+    
       Response res = await dio.post(
         AppConstants.signinEndpoint,
         data: {"email": email, "password": password},
@@ -50,10 +50,5 @@ class AuthServices {
       RegisterUserResponseModel registerUserResponseModel =
           RegisterUserResponseModel.fromJson(jsonData);
       return registerUserResponseModel;
-    } on DioException catch (e) {
-      throw e;
-    } catch (e) {
-      print(e);
-    }
-  }
-}
+   
+}}

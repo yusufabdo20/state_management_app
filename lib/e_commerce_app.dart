@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:state_management_app/core/services/auth_services.dart';
 import 'package:state_management_app/features/auth/data/cubit/auth_cubit.dart';
+import 'package:state_management_app/features/auth/data/repo/auth_repo.dart';
 import 'package:state_management_app/features/auth/presentation/views/login_view.dart';
 import 'package:state_management_app/features/splash_screen%20/splash_screen.dart';
 
@@ -14,7 +16,7 @@ class ECommerceApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context)=>AuthCubit())
+        BlocProvider(create: (context)=>AuthCubit(authRepo: AuthRepoImp(authServices: AuthServices())))
       ],
       child: MaterialApp(
         title: 'Flutter Demo',

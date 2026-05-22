@@ -111,7 +111,7 @@ class LoginForm extends StatelessWidget {
               if (state is LoginErrorState) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text("Error Login"),
+                    content: Text(state.errorMsg),
                     backgroundColor: Colors.red,
                     duration: Duration(seconds: 6),
                   ),
