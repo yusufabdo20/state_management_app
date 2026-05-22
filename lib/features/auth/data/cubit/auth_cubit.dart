@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'package:state_management_app/core/cache/cache_heloper.dart';
 import 'package:state_management_app/core/services/auth_services.dart';
@@ -44,4 +45,11 @@ class AuthCubit extends Cubit<AuthState> {
       emit(LoginErrorState());
     }
   }
+  IconData suffixIcon = Icons.visibility;
+  bool isPassword = true ;
+  changePasswordIcon(){
+    isPassword = !isPassword ; 
+    suffixIcon = isPassword ?  Icons.visibility_off : Icons.visibility ; 
+    emit(ChangePasswordIconState());
+  } 
 }

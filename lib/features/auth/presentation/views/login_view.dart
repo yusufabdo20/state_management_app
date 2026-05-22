@@ -16,17 +16,14 @@ class LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => AuthCubit(),
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Login View')),
-        body: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Center(
-            child: LoginForm(
-              emailController: emailController,
-              passwordController: passwordController,
-            ),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Login View')),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Center(
+          child: LoginForm(
+            emailController: emailController,
+            passwordController: passwordController,
           ),
         ),
       ),
@@ -35,7 +32,7 @@ class LoginView extends StatelessWidget {
 }
 
 class LoginForm extends StatelessWidget {
-  const LoginForm({
+  LoginForm({
     super.key,
     required this.emailController,
     required this.passwordController,
@@ -43,86 +40,117 @@ class LoginForm extends StatelessWidget {
 
   final TextEditingController emailController;
   final TextEditingController passwordController;
-
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text('Login View'),
-        SizedBox(height: 16),
+    return Form(
+      key: formKey,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('Login View'),
+          SizedBox(height: 16),
 
-        CustomTextFormField(
-          labelText: 'Email',
-          controller: emailController,
-          keybaordType: TextInputType.emailAddress,
-        ),
+          CustomTextFormField(
+            labelText: 'Email',
+            controller: emailController,
+            keybaordType: TextInputType.emailAddress,
+            validation: (value) {
+              if (value == null || value.isEmpty) {
+                return "please Enter your Email";
+              }
+              return null;
+            },
+          ),
 
-        CustomTextFormField(
-          labelText: 'Password',
-          controller: passwordController,
-          isPassword: true,
-        ),
-
-        BlocListener<AuthCubit, AuthState>(
-          listener: (context, state) {
-            if (state is LoginSuccessState) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text("Login Successful"),
-                  backgroundColor: Colors.green,
-                  duration: Duration(seconds: 7),
-                ),
-              );
-              AppConstants.token  = state.responseModel.token ?? "";
-              CacheHelper.saveData(key: "token", value:  AppConstants.token );
-              emailController.clear();
-              passwordController.clear();
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => HomeView()),
-              );
-            }
-            if (state is LoginErrorState) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text("Error Login"),
-                  backgroundColor: Colors.red,
-                  duration: Duration(seconds: 6),
-                ),
-              );
-            }
-            if (state is LoginLoadingState) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text("Loading ... "),
-                  backgroundColor: Colors.deepOrange,
-                  duration: Duration(seconds: 3),
-                ),
-              );
-            }
-          },
-
-          child: ElevatedButton(
-            onPressed: () {
-              context.read<AuthCubit>().login(
-                email: emailController.text,
-                password: passwordController.text,
+          BlocBuilder<AuthCubit, AuthState>(
+            builder: (context, state) {
+              return CustomTextFormField(
+                labelText: 'Password',
+                controller: passwordController,
+                isPassword: context.read<AuthCubit>().isPassword,
+                suffixIcon: context.read<AuthCubit>().suffixIcon,
+                onPressedSuffix: () => context.read<AuthCubit>().changePasswordIcon(),
+                validation: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "please Enter your Password";
+                  }
+                  if (value.length < 6) {
+                    return "Password must be at least 6 characters";
+                  }
+                  if (state is ChangePasswordIconState){
+                    if (context.read<AuthCubit>().isPassword==false) {
+                      return "Password is not hidden" ; 
+                    }
+                  }
+                  return null;
+                },
               );
             },
-            child: Text("Login"),
           ),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => RegisterView()),
-            );
-          },
-          child: Text("Register"),
-        ),
-      ],
+
+          BlocListener<AuthCubit, AuthState>(
+            listener: (context, state) {
+              if (state is LoginSuccessState) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("Login Successful"),
+                    backgroundColor: Colors.green,
+                    duration: Duration(seconds: 7),
+                  ),
+                );
+                AppConstants.token = state.responseModel.token ?? "";
+                CacheHelper.saveData(key: "token", value: AppConstants.token);
+                emailController.clear();
+                passwordController.clear();
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomeView()),
+                );
+              }
+              if (state is LoginErrorState) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("Error Login"),
+                    backgroundColor: Colors.red,
+                    duration: Duration(seconds: 6),
+                  ),
+                );
+              }
+              if (state is LoginLoadingState) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("Loading ... "),
+                    backgroundColor: Colors.deepOrange,
+                    duration: Duration(seconds: 3),
+                  ),
+                );
+              }
+            },
+
+            child: ElevatedButton(
+              onPressed: () {
+                if (formKey.currentState!.validate()) {
+                  context.read<AuthCubit>().login(
+                    email: emailController.text,
+                    password: passwordController.text,
+                  );
+                }
+              },
+              child: Text("Login"),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => RegisterView()),
+              );
+            },
+            child: Text("Register"),
+          ),
+        ],
+      ),
     );
   }
 }

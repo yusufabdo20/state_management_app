@@ -18,3 +18,4 @@ final class LoginSuccessState extends AuthState {
 final class LoginErrorState extends AuthState {}
 
 final class LoginLoadingState extends AuthState {}
+final class ChangePasswordIconState extends AuthState {}

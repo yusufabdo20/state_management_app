@@ -21,9 +21,9 @@ class _SplashScreenState extends State<SplashScreen> {
       print(AppConstants.token);
 
       if (isLoged == true) {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => HomeView()));
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomeView()));
       } else {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => LoginView()));
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => LoginView()));
       }
     });
   }

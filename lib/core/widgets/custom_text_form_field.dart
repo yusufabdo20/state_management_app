@@ -8,12 +8,17 @@ class CustomTextFormField extends StatelessWidget {
     this.keybaordType = TextInputType.name,
     this.isPassword = false,
     this.validation,
+    this.onPressedSuffix,
+    this.suffixIcon,
   });
   final String labelText;
   final TextEditingController controller;
   final TextInputType? keybaordType;
   final bool isPassword;
   final String? Function(String?)? validation;
+  final Function()? onPressedSuffix ; 
+  final IconData? suffixIcon ; 
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -28,6 +33,7 @@ class CustomTextFormField extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(color: Colors.green),
           ),
+          suffixIcon: IconButton(onPressed: onPressedSuffix, icon:  Icon(suffixIcon)) ,
         ),
         keyboardType: keybaordType,
         validator: validation,
